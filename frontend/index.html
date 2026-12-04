@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketLens</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; background: #f4f6f8; margin: 0; color: #1f2937; }
+    .page { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    h1 { margin-bottom: 4px; }
+    .subtitle { color: #6b7280; margin-top: 0; }
+    form { display: flex; gap: 8px; margin: 24px 0; }
+    input { flex: 1; padding: 12px; font-size: 16px; border: 1px solid #d1d5db; border-radius: 8px; }
+    button { padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px;
+             background: #2563eb; color: white; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: wait; }
+    .answer { background: white; padding: 20px; border-radius: 8px; white-space: pre-wrap;
+              line-height: 1.6; min-height: 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .waiting { color: #6b7280; font-style: italic; }
+    .error { color: #b91c1c; }
+    nav a { color: #2563eb; text-decoration: none; margin-right: 16px; font-weight: 600; }
+    .sources { margin-top: 12px; }
+    .source { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 4px 10px;
+              border-radius: 12px; margin: 4px 4px 0 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav><a href="index.html">Chatbot</a><a href="dashboard.html">Dashboard</a></nav>
+    <h1>MarketLens</h1>
+    <p class="subtitle">Ask about Apple, Microsoft, Alphabet, Amazon, Meta, Nvidia or Tesla (10-K filings 2018 to 2025)</p>
+
+    <form id="ask-form">
+      <input id="question" type="text" placeholder="Why did Apple's revenue change in 2023?" autocomplete="off">
+      <button id="ask-button" type="submit">Ask</button>
+    </form>
+
+    <div id="answer" class="answer">The answer appears here...</div>
+    <div id="sources" class="sources"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

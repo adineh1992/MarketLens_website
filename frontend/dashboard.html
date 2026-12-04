@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketLens Dashboard</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; background: #f4f6f8; margin: 0; color: #1f2937; }
+    .page { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    nav a { color: #2563eb; text-decoration: none; margin-right: 16px; font-weight: 600; }
+    h1 { margin-bottom: 4px; }
+    .subtitle { color: #6b7280; margin-top: 0; }
+    select { padding: 10px; font-size: 16px; border: 1px solid #d1d5db; border-radius: 8px; margin: 16px 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card, .panel { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .card .label { color: #6b7280; font-size: 14px; }
+    .card .value { font-size: 28px; font-weight: 600; margin: 6px 0; }
+    .card .change { font-size: 14px; color: #6b7280; }
+    .panel { margin-top: 16px; }
+    .panel h2 { font-size: 18px; margin: 0 0 12px 0; }
+    .chart-box { position: relative; height: 340px; }
+    .table-box { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px; text-align: right; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav><a href="index.html">Chatbot</a><a href="dashboard.html">Dashboard</a></nav>
+    <h1>MarketLens Dashboard</h1>
+    <p class="subtitle">Numbers from 10-K filings (SEC EDGAR), stored in PostgreSQL</p>
+
+    <select id="company"></select>
+    <div id="message"></div>
+
+    <!-- 1) Three cards: the latest year -->
+    <div class="cards">
+      <div class="card"><div class="label" id="revenue-label">Revenue</div><div class="value" id="revenue-value">-</div><div class="change" id="revenue-change"></div></div>
+      <div class="card"><div class="label" id="income-label">Net income</div><div class="value" id="income-value">-</div><div class="change" id="income-change"></div></div>
+      <div class="card"><div class="label" id="eps-label">EPS (diluted)</div><div class="value" id="eps-value">-</div><div class="change" id="eps-change"></div></div>
+    </div>
+
+    <!-- 2) The chart -->
+    <div class="panel">
+      <h2>Revenue and net income by fiscal year ($ billions)</h2>
+      <div class="chart-box"><canvas id="chart"></canvas></div>
+    </div>
+
+    <!-- 3) The table: every number, so nothing is only in the chart -->
+    <div class="panel">
+      <h2>All key numbers</h2>
+      <div id="table" class="table-box"></div>
+    </div>
+  </div>
+
+  <!-- Chart.js: a free library that draws charts (needs internet the first time) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

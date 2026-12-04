@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>MarketLens</title>
+  
+<style>
+    
+body { font-family: Segoe UI, Arial, sans-serif; background: #f4f6f8; margin: 0; color: #1f2937; }
+    
+.page { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    
+h1 { margin-bottom: 4px; }
+    
+.subtitle { color: #6b7280; margin-top: 0; }
+    
+/* ----- The two tabs ----- */
+    
+.tabs { display: flex; gap: 8px; border-bottom: 2px solid #e5e7eb; margin: 20px 0; }
+    
+.tab { padding: 10px 20px; font-size: 16px; border: none; background: none; cursor: pointer;
+           
+color: #6b7280; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    
+.tab.active { color: #2563eb; border-bottom-color: #2563eb; font-weight: 600; }
+    
+.hidden { display: none; }
+    
+/* ----- Dashboard ----- */
+    
+select { padding: 10px; font-size: 16px; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 16px; }
+    
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    
+.card, .panel { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    
+.card .label { color: #6b7280; font-size: 14px; }
+    
+.card .value { font-size: 28px; font-weight: 600; margin: 6px 0; }
+    
+.card .change { font-size: 14px; color: #6b7280; }
+    
+.panel { margin-top: 16px; }
+    
+.panel h2 { font-size: 18px; margin: 0 0 12px 0; }
+    
+.chart-box { position: relative; height: 340px; }
+    
+.table-box { overflow-x: auto; }
+    
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    
+th, td { padding: 8px; text-align: right; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+    
+th:first-child, td:first-child { text-align: left; }
+    
+/* ----- Chatbot ----- */
+    
+form { display: flex; gap: 8px; margin-bottom: 16px; }
+    
+input { flex: 1; padding: 12px; font-size: 16px; border: 1px solid #d1d5db; border-radius: 8px; }
+    
+button[type=submit] { padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px;
+                          
+background: #2563eb; color: white; cursor: pointer; }
+    
+button:disabled { background: #9ca3af; cursor: wait; }
+    
+.answer { background: white; padding: 20px; border-radius: 8px; white-space: pre-wrap;
+              
+line-height: 1.6; min-height: 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    
+.waiting { color: #6b7280; font-style: italic; }
+    
+.error { color: #b91c1c; }
+    
+.sources { margin-top: 12px; }
+    
+.source { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 4px 10px;
+              
+border-radius: 12px; margin: 4px 4px 0 0; font-size: 13px; }
+  
+</style>
+</head>
+<body>
+  
+<div class="page">
+    
+<h1>MarketLens</h1>
+    
+<p class="subtitle">Apple, Microsoft, Alphabet, Amazon, Meta, Nvidia and Tesla: numbers from 10-K filings (SEC EDGAR)</p>
+    
+<!-- The two tab buttons -->
+    
+<div class="tabs">
+      
+<button class="tab active" data-tab="dashboard-tab">Dashboard</button>
+      
+<button class="tab" data-tab="chatbot-tab">Chatbot</button>
+    
+</div>
+    
+<!-- TAB 1: Dashboard (the same parts as dashboard.html) -->
+    
+<div id="dashboard-tab">
+      
+<select id="company"></select>
+      
+<div id="message"></div>
+      
+<div class="cards">
+        
+<div class="card"><div class="label" id="revenue-label">Revenue</div><div class="value" id="revenue-value">-</div><div class="change" id="revenue-change"></div></div>
+        
+<div class="card"><div class="label" id="income-label">Net income</div><div class="value" id="income-value">-</div><div class="change" id="income-change"></div></div>
+        
+<div class="card"><div class="label" id="eps-label">EPS (diluted)</div><div class="value" id="eps-value">-</div><div class="change" id="eps-change"></div></div>
+      
+</div>
+      
+<div class="panel">
+        
+<h2>Revenue and net income by fiscal year ($ billions)</h2>
+        
+<div class="chart-box"><canvas id="chart"></canvas></div>
+      
+</div>
+      
+<div class="panel">
+        
+<h2>All key numbers</h2>
+        
+<div id="table" class="table-box"></div>
+      
+</div>
+    
+</div>
+    
+<!-- TAB 2: Chatbot (the same parts as index.html) -->
+    
+<div id="chatbot-tab" class="hidden">
+      
+<form id="ask-form">
+        
+<input id="question" type="text" placeholder="Why did Apple's revenue change in 2023?" autocomplete="off">
+        
+<button id="ask-button" type="submit">Ask</button>
+      
+</form>
+      
+<div id="answer" class="answer">The answer appears here... (it can take up to a minute)</div>
+      
+<div id="sources" class="sources"></div>
+    
+</div>
+  
+</div>
+  
+<!-- Switch tabs: show one box, hide the other -->
+  
+<script>
+    
+for (const button of document.querySelectorAll(".tab")) {
+      
+button.addEventListener("click", () => {
+        
+for (const b of document.querySelectorAll(".tab")) {
+          
+b.classList.remove("active");
+          
+document.getElementById(b.dataset.tab).classList.add("hidden");
+        
+}
+        
+button.classList.add("active");
+        
+document.getElementById(button.dataset.tab).classList.remove("hidden");
+      
+});
+    
+}
+  
+</script>
+  
+<!-- We reuse the two scripts we already have, without changing them -->
+  
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+<script src="dashboard.js"></script>
+  
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+requests
+psycopg
+python-dotenv
+beautifulsoup4 
+lxml 
+sentence-transformers 
+chromadb
